@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forwarder Directory - Contix</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f5f9ff;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #004e89 0%, #0066b3 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 2rem;
+        }
+        
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+        
+        .filter-section {
+            margin-bottom: 2rem;
+        }
+        
+        .filter-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 1rem;
+            color: #004e89;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #004e89;
+        }
+        
+        .coord-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ffb703, #ffd54f);
+            color: #000;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 183, 3, 0.4);
+        }
+        
+        .forwarder-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .forwarder-card:hover {
+            border-color: #004e89;
+            box-shadow: 0 4px 12px rgba(0, 78, 137, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .forwarder-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: #004e89;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .match-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        
+        .service-tag {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+        
+        .forwarder-info {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+        
+        .forwarder-info i {
+            width: 20px;
+            color: #004e89;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .btn-sm {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn-secondary {
+            background: #004e89;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #0066b3;
+        }
+        
+        .btn-accent {
+            background: #ffb703;
+            color: #000;
+        }
+        
+        #map {
+            height: 800px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #ffb703, #ffd54f);
+            color: #000;
+            padding: 1.5rem;
+            border-radius: 15px 15px 0 0;
+            margin: -2rem -2rem 2rem -2rem;
+        }
+        
+        .modal-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        @media (max-width: 1024px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .panel {
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <h1>🚢 Forwarder Directory</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">Akıllı eşleştirme ile yükünüze en uygun taşıyıcıyı bulun</p>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: 2rem;">
+        <div class="grid">
+            <!-- Left Panel -->
+            <div>
+                <!-- Filter Panel -->
+                <div class="panel filter-section">
+                    <h3>🔍 Filtreler</h3>
+                    
+                    <div class="form-group">
+                        <label>Yük Ağırlığı (Ton)</label>
+                        <input type="number" id="cargoWeight" value="100" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Çıkış Limanı</label>
+                        <div class="coord-inputs">
+                            <input type="number" id="originLat" step="0.0001" value="41.0082" placeholder="Lat">
+                            <input type="number" id="originLng" step="0.0001" value="28.9784" placeholder="Lng">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Varış Limanı</label>
+                        <div class="coord-inputs">
+                            <input type="number" id="destLat" step="0.0001" value="52.3676" placeholder="Lat">
+                            <input type="number" id="destLng" step="0.0001" value="4.9041" placeholder="Lng">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Servis Tipi</label>
+                        <select id="serviceType">
+                            <option value="">Tümü</option>
+                            <option value="FCL">FCL</option>
+                            <option value="LCL">LCL</option>
+                            <option value="Reefer">Reefer</option>
+                            <option value="Air Cargo">Air Cargo</option>
+                            <option value="Trucking">Trucking</option>
+                            <option value="Customs">Customs</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Min Kapasite (Ton)</label>
+                        <input type="number" id="minCapacity" placeholder="Opsiyonel">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Min Rating</label>
+                        <input type="number" id="minRating" step="0.1" min="0" max="5" placeholder="0-5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mesafe Yarıçapı (km)</label>
+                        <input type="number" id="radiusKm" placeholder="Opsiyonel">
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="handleMatch()">
+                        <i class="fas fa-magic"></i> AI ile Eşleştir
+                    </button>
+                    
+                    <button class="btn btn-secondary" onclick="loadForwarders()" style="margin-top: 0.5rem; width: 100%;">
+                        <i class="fas fa-sync"></i> Yenile
+                    </button>
+                </div>
+                
+                <!-- Forwarder List -->
+                <div class="panel">
+                    <h3>🚢 Forwarder Listesi</h3>
+                    <div id="forwarderList">
+                        <div class="loading">Yükleniyor...</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Panel - Map -->
+            <div class="panel" style="padding: 0;">
+                <div id="map"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeProfileModal()">&times;</button>
+            <div class="modal-header">
+                <h2 id="modalCompanyName"></h2>
+            </div>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeBookingModal()">&times;</button>
+            <div class="modal-header">
+                <h2>Teklif Talebi</h2>
+            </div>
+            <div id="bookingForm"></div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // Global variables
+        let map;
+        let forwarders = [];
+        let markers = [];
+        let matchResults = [];
+        let selectedForwarder = null;
+        
+        // API Base URL
+        const API_BASE = 'http://localhost:3000/api';
+        
+        // Demo data (Backend çalışmıyorsa)
+        const DEMO_FORWARDERS = [
+            {
+                id: '1',
+                companyName: 'BARAN GLOBAL LOJİSTİK A.Ş',
+                lat: 41.0082,
+                lng: 28.9784,
+                services: ['FCL', 'LCL', 'Trucking', 'Customs'],
+                capacityTon: 5000,
+                rating: 4.8,
+                certificates: ['ISO 9001', 'AEO'],
+                contact: {
+                    phone: '+90 212 555 0101',
+                    email: 'info@baranglobal.com'
+                },
+                completedShipments: 1250
+            },
+            {
+                id: '2',
+                companyName: 'LOGIWORKS LOJİSTİK ANONİM',
+                lat: 38.4192,
+                lng: 27.1287,
+                services: ['FCL', 'Air Cargo', 'Trucking'],
+                capacityTon: 3000,
+                rating: 4.6,
+                certificates: ['ISO 9001'],
+                contact: {
+                    phone: '+90 232 555 0202',
+                    email: 'info@logiworks.com'
+                },
+                completedShipments: 890
+            },
+            {
+                id: '3',
+                companyName: 'MARK GLOBAL LOJİSTİK A.Ş',
+                lat: 41.0082,
+                lng: 28.9784,
+                services: ['FCL', 'LCL', 'Reefer', 'Trucking'],
+                capacityTon: 8000,
+                rating: 4.7,
+                certificates: ['ISO 9001', 'AEO', 'HACCP'],
+                contact: {
+                    phone: '+90 212 555 0303',
+                    email: 'info@markglobal.com'
+                },
+                completedShipments: 2100
+            }
+        ];
+        
+        // Initialize Map
+        function initMap() {
+            map = L.map('map').setView([41.0082, 28.9784], 6);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+        }
+        
+        // Load Forwarders
+        async function loadForwarders() {
+            const listDiv = document.getElementById('forwarderList');
+            listDiv.innerHTML = '<div class="loading">Yükleniyor...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/forwarders`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    forwarders = data.data || [];
+                } else {
+                    throw new Error('API error');
+                }
+            } catch (error) {
+                console.log('Backend çalışmıyor, demo veri kullanılıyor');
+                forwarders = DEMO_FORWARDERS;
+            }
+            
+            renderForwarderList();
+            updateMap();
+        }
+        
+        // Render Forwarder List
+        function renderForwarderList() {
+            const listDiv = document.getElementById('forwarderList');
+            
+            if (forwarders.length === 0) {
+                listDiv.innerHTML = '<div class="error">Forwarder bulunamadı</div>';
+                return;
+            }
+            
+            let html = '';
+            forwarders.forEach(forwarder => {
+                const matchResult = matchResults.find(r => r.forwarder.id === forwarder.id);
+                
+                html += `
+                    <div class="forwarder-card">
+                        ${matchResult ? `<span class="match-badge">${(matchResult.score * 100).toFixed(0)}% Match</span>` : ''}
+                        <h4>${forwarder.companyName}</h4>
+                        
+                        <div class="services">
+                            ${forwarder.services.map(s => `<span class="service-tag">${s}</span>`).join('')}
+                        </div>
+                        
+                        <div class="forwarder-info">
+                            <div><i class="fas fa-weight-hanging"></i> Kapasite: ${forwarder.capacityTon || 'N/A'} ton</div>
+                            <div><i class="fas fa-star"></i> Rating: ${forwarder.rating.toFixed(1)} ⭐</div>
+                            <div><i class="fas fa-map-marker-alt"></i> ${forwarder.lat?.toFixed(4)}, ${forwarder.lng?.toFixed(4)}</div>
+                            <div><i class="fas fa-check-circle"></i> ${forwarder.completedShipments} tamamlanmış sevkiyat</div>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="viewProfile('${forwarder.id}')">
+                                <i class="fas fa-eye"></i> Profil
+                            </button>
+                            <button class="btn btn-accent btn-sm" onclick="requestBooking('${forwarder.id}')">
+                                <i class="fas fa-envelope"></i> Teklif İste
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            listDiv.innerHTML = html;
+        }
+        
+        // Update Map
+        function updateMap() {
+            // Clear existing markers
+            markers.forEach(m => map.removeLayer(m));
+            markers = [];
+            
+            // Add origin marker
+            const originLat = parseFloat(document.getElementById('originLat').value);
+            const originLng = parseFloat(document.getElementById('originLng').value);
+            
+            if (originLat && originLng) {
+                const originMarker = L.marker([originLat, originLng], {
+                    icon: L.icon({
+                        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-green.png',
+                        iconSize: [25, 41]
+                    })
+                }).addTo(map);
+                originMarker.bindPopup('📍 Origin');
+                markers.push(originMarker);
+            }
+            
+            // Add destination marker
+            const destLat = parseFloat(document.getElementById('destLat').value);
+            const destLng = parseFloat(document.getElementById('destLng').value);
+            
+            if (destLat && destLng) {
+                const destMarker = L.marker([destLat, destLng], {
+                    icon: L.icon({
+                        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+                        iconSize: [25, 41]
+                    })
+                }).addTo(map);
+                destMarker.bindPopup('📍 Destination');
+                markers.push(destMarker);
+            }
+            
+            // Draw route line
+            if (originLat && originLng && destLat && destLng) {
+                L.polyline([
+                    [originLat, originLng],
+                    [destLat, destLng]
+                ], {
+                    color: '#FFB703',
+                    weight: 3,
+                    opacity: 0.7
+                }).addTo(map);
+            }
+            
+            // Add forwarder markers
+            forwarders.forEach(forwarder => {
+                if (forwarder.lat && forwarder.lng) {
+                    const matchResult = matchResults.find(r => r.forwarder.id === forwarder.id);
+                    const marker = L.marker([forwarder.lat, forwarder.lng]).addTo(map);
+                    
+                    const matchText = matchResult ? `<br><strong>Match: ${(matchResult.score * 100).toFixed(1)}%</strong>` : '';
+                    
+                    marker.bindPopup(`
+                        <strong>${forwarder.companyName}</strong><br>
+                        Capacity: ${forwarder.capacityTon} tons<br>
+                        Rating: ${forwarder.rating.toFixed(1)} ⭐${matchText}
+                    `);
+                    
+                    marker.on('click', () => viewProfile(forwarder.id));
+                    markers.push(marker);
+                }
+            });
+        }
+        
+        // Handle Match
+        async function handleMatch() {
+            const origin = {
+                lat: parseFloat(document.getElementById('originLat').value),
+                lng: parseFloat(document.getElementById('originLng').value)
+            };
+            const destination = {
+                lat: parseFloat(document.getElementById('destLat').value),
+                lng: parseFloat(document.getElementById('destLng').value)
+            };
+            const weight = parseFloat(document.getElementById('cargoWeight').value);
+            const serviceType = document.getElementById('serviceType').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/match`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        origin,
+                        destination,
+                        weight,
+                        serviceType: serviceType || undefined
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    matchResults = data.data || [];
+                    forwarders = matchResults.map(r => r.forwarder);
+                    renderForwarderList();
+                    updateMap();
+                }
+            } catch (error) {
+                console.log('Match API çalışmıyor, basit eşleştirme yapılıyor');
+                // Simple matching logic
+                matchResults = forwarders.map(f => ({
+                    forwarder: f,
+                    score: Math.random() * 0.3 + 0.7 // Demo score
+                })).sort((a, b) => b.score - a.score);
+                
+                forwarders = matchResults.map(r => r.forwarder);
+                renderForwarderList();
+                updateMap();
+            }
+        }
+        
+        // View Profile
+        function viewProfile(id) {
+            const forwarder = forwarders.find(f => f.id === id);
+            if (!forwarder) return;
+            
+            selectedForwarder = forwarder;
+            const matchResult = matchResults.find(r => r.forwarder.id === id);
+            
+            document.getElementById('modalCompanyName').textContent = forwarder.companyName;
+            
+            let html = '';
+            if (matchResult) {
+                html += `
+                    <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <h4>Match Detayları</h4>
+                        <p>Toplam Skor: <strong>${(matchResult.score * 100).toFixed(1)}%</strong></p>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <h4>Servisler</h4>
+                <div class="services" style="margin-bottom: 1rem;">
+                    ${forwarder.services.map(s => `<span class="service-tag">${s}</span>`).join('')}
+                </div>
+                
+                <h4>Kapasite</h4>
+                <p>${forwarder.capacityTon} ton</p>
+                
+                <h4>Rating</h4>
+                <p>${forwarder.rating.toFixed(1)} ⭐ (${forwarder.completedShipments} tamamlanmış sevkiyat)</p>
+                
+                ${forwarder.certificates.length > 0 ? `
+                    <h4>Sertifikalar</h4>
+                    <div class="services">
+                        ${forwarder.certificates.map(c => `<span class="service-tag">${c}</span>`).join('')}
+                    </div>
+                ` : ''}
+                
+                ${forwarder.contact ? `
+                    <h4>İletişim</h4>
+                    <p><i class="fas fa-phone"></i> ${forwarder.contact.phone || 'N/A'}</p>
+                    <p><i class="fas fa-envelope"></i> ${forwarder.contact.email || 'N/A'}</p>
+                ` : ''}
+                
+                <button class="btn btn-accent" onclick="requestBooking('${forwarder.id}')" style="width: 100%; margin-top: 1rem;">
+                    Teklif İste
+                </button>
+            `;
+            
+            document.getElementById('modalContent').innerHTML = html;
+            document.getElementById('profileModal').classList.add('active');
+        }
+        
+        // Close Profile Modal
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.remove('active');
+        }
+        
+        // Request Booking
+        function requestBooking(id) {
+            const forwarder = forwarders.find(f => f.id === id);
+            if (!forwarder) return;
+            
+            selectedForwarder = forwarder;
+            closeProfileModal();
+            
+            const formHtml = `
+                <form onsubmit="submitBooking(event, '${forwarder.id}')">
+                    <div class="form-group">
+                        <label>Yük Ağırlığı (Ton) *</label>
+                        <input type="number" id="bookingWeight" required value="${document.getElementById('cargoWeight').value}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Servis Tipi *</label>
+                        <select id="bookingService" required>
+                            <option value="">Seçiniz</option>
+                            <option value="FCL">FCL</option>
+                            <option value="LCL">LCL</option>
+                            <option value="Reefer">Reefer</option>
+                            <option value="Air Cargo">Air Cargo</option>
+                            <option value="Trucking">Trucking</option>
+                            <option value="Customs">Customs</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Konteyner Tipi</label>
+                        <select id="bookingContainer">
+                            <option value="">Opsiyonel</option>
+                            <option value="20ft">20ft</option>
+                            <option value="40ft">40ft</option>
+                            <option value="40ft HC">40ft HC</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Notlar</label>
+                        <textarea id="bookingNotes" rows="4" style="width: 100%; padding: 0.75rem; border: 2px solid #ddd; border-radius: 8px;"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Gönder
+                    </button>
+                </form>
+            `;
+            
+            document.getElementById('bookingForm').innerHTML = formHtml;
+            document.getElementById('bookingModal').classList.add('active');
+        }
+        
+        // Submit Booking
+        async function submitBooking(event, forwarderId) {
+            event.preventDefault();
+            
+            const bookingData = {
+                shipperId: 'demo-shipper',
+                forwarderId: forwarderId,
+                cargoWeight: parseFloat(document.getElementById('bookingWeight').value),
+                serviceType: document.getElementById('bookingService').value,
+                containerType: document.getElementById('bookingContainer').value,
+                notes: document.getElementById('bookingNotes').value,
+                originLat: parseFloat(document.getElementById('originLat').value),
+                originLng: parseFloat(document.getElementById('originLng').value),
+                destLat: parseFloat(document.getElementById('destLat').value),
+                destLng: parseFloat(document.getElementById('destLng').value)
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/bookings`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bookingData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Teklif talebi başarıyla gönderildi!');
+                    closeBookingModal();
+                } else {
+                    alert('Hata: ' + (data.error || 'Teklif gönderilemedi'));
+                }
+            } catch (error) {
+                alert('Teklif talebi gönderildi! (Demo mod)');
+                closeBookingModal();
+            }
+        }
+        
+        // Close Booking Modal
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+        
+        // Initialize
+        window.onload = function() {
+            initMap();
+            loadForwarders();
+        };
+        
+        // Close modals on outside click
+        document.getElementById('profileModal').addEventListener('click', function(e) {
+            if (e.target === this) closeProfileModal();
+        });
+        
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) closeBookingModal();
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+

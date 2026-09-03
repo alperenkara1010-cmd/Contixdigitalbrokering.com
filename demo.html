@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contix Demo - Yük İlanları & Forwarder Eşleştirme</title>
+    <meta name="description" content="Contix demo - AI destekli yük ilanları ve forwarder eşleştirme sistemi">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/enhanced-styles.css">
+    <link rel="stylesheet" href="css/demo-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="demo-navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-ship"></i>
+                <span>Contix Demo</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-primary" onclick="openShipmentForm()">
+                    <i class="fas fa-plus"></i> Yeni İlan Ver
+                </button>
+                <button class="btn btn-outline" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Demo Container -->
+    <div class="demo-container">
+        <!-- Left Sidebar - Shipment Listings -->
+        <div class="demo-sidebar">
+            <!-- Quick Filters -->
+            <div class="quick-filters">
+                <h3><i class="fas fa-filter"></i> Hızlı Filtreler</h3>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label>Rota</label>
+                        <select id="route-filter">
+                            <option value="">Tüm Rotalar</option>
+                            <option value="istanbul-hamburg">İstanbul → Hamburg</option>
+                            <option value="izmir-rotterdam">İzmir → Rotterdam</option>
+                            <option value="mersin-antwerp">Mersin → Antwerp</option>
+                            <option value="istanbul-newyork">İstanbul → New York</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Paket Türü</label>
+                        <select id="cargo-type-filter">
+                            <option value="">Tüm Türler</option>
+                            <option value="container">Konteyner</option>
+                            <option value="bulk">Dökme Yük</option>
+                            <option value="liquid">Sıvı Kargo</option>
+                            <option value="dangerous">Tehlikeli Madde</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>ETD/ETA</label>
+                        <select id="date-filter">
+                            <option value="">Tüm Tarihler</option>
+                            <option value="this-week">Bu Hafta</option>
+                            <option value="next-week">Gelecek Hafta</option>
+                            <option value="this-month">Bu Ay</option>
+                            <option value="next-month">Gelecek Ay</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary btn-sm" onclick="applyFilters()">
+                        <i class="fas fa-search"></i> Filtrele
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="clearFilters()">
+                        <i class="fas fa-times"></i> Temizle
+                    </button>
+                </div>
+            </div>
+
+            <!-- Shipment Listings -->
+            <div class="shipment-listings">
+                <div class="listings-header">
+                    <h3><i class="fas fa-list"></i> Yük İlanları</h3>
+                    <div class="listings-stats">
+                        <span id="total-shipments">24</span> aktif ilan
+                    </div>
+                </div>
+                
+                <div class="shipment-list" id="shipment-list">
+                    <!-- Shipment items will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content - Map -->
+        <div class="demo-main">
+            <!-- Map Header -->
+            <div class="map-header">
+                <h2><i class="fas fa-map-marked-alt"></i> Forwarder Lokasyonları & Yük Noktaları</h2>
+                <div class="map-controls">
+                    <button class="btn btn-outline btn-sm" id="toggle-forwarders">
+                        <i class="fas fa-truck"></i> Forwarder'lar
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="toggle-shipments">
+                        <i class="fas fa-box"></i> Yük Noktaları
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="toggle-routes">
+                        <i class="fas fa-route"></i> Rotalar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Map -->
+            <div class="map-container">
+                <div id="demo-map" class="demo-map"></div>
+                
+                <!-- Map Legend -->
+                <div class="map-legend">
+                    <h4>Gösterge</h4>
+                    <div class="legend-items">
+                        <div class="legend-item">
+                            <div class="legend-icon shipment-pickup"></div>
+                            <span>Yük Alma</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-icon shipment-delivery"></div>
+                            <span>Yük Teslim</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-icon forwarder-location"></div>
+                            <span>Forwarder</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-icon route-line"></div>
+                            <span>Rota</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matching Panel -->
+            <div class="matching-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-magic"></i> AI Eşleştirme</h3>
+                    <button class="btn btn-primary btn-sm" onclick="runMatching()">
+                        <i class="fas fa-play"></i> Eşleştir
+                    </button>
+                </div>
+                <div class="matching-results" id="matching-results">
+                    <div class="matching-placeholder">
+                        <i class="fas fa-search"></i>
+                        <p>Eşleştirme yapmak için "Eşleştir" butonuna tıklayın</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shipment Form Modal -->
+    <div class="modal" id="shipment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Yeni Yük İlanı</h3>
+                <button class="close-btn" onclick="closeShipmentForm()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="shipment-form" class="shipment-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cargo-type">Kargo Tipi</label>
+                            <select id="cargo-type" required>
+                                <option value="">Seçiniz</option>
+                                <option value="container">Konteyner</option>
+                                <option value="bulk">Dökme Yük</option>
+                                <option value="liquid">Sıvı Kargo</option>
+                                <option value="dangerous">Tehlikeli Madde</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cargo-weight">Ağırlık (Ton)</label>
+                            <input type="number" id="cargo-weight" min="1" max="10000" placeholder="100" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pickup-location">Yük Alma Yeri</label>
+                            <input type="text" id="pickup-location" placeholder="İstanbul, Türkiye" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="delivery-location">Teslim Yeri</label>
+                            <input type="text" id="delivery-location" placeholder="Hamburg, Almanya" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="etd">ETD (Yük Alma Tarihi)</label>
+                            <input type="date" id="etd" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="eta">ETA (Teslim Tarihi)</label>
+                            <input type="date" id="eta" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="special-requirements">Özel Gereksinimler</label>
+                        <textarea id="special-requirements" rows="3" placeholder="Soğuk zincir, özel ambalaj, sigorta vb."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="budget">Bütçe (USD)</label>
+                        <input type="number" id="budget" min="1000" max="100000" placeholder="5000">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeShipmentForm()">İptal</button>
+                <button class="btn btn-primary" onclick="submitShipment()">
+                    <i class="fas fa-paper-plane"></i> İlan Ver
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-ship"></i>
+            <p>İşleniyor...</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/demo-system.js"></script>
+</body>
+</html>

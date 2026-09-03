@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piyasa Analizi & Market Insights | Contix</title>
+    <meta name="description" content="Contix Market Insights - Black Sea & Med rotaları için haftalık piyasa analizi, rota bazlı trendler ve Contix View ile piyasa yorumları.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/enhanced-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
+                    <i class="fas fa-ship"></i>
+                    <span>Contix</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                <li class="nav-item"><a href="index.html#freight-intelligence" class="nav-link">Piyasa Verileri</a></li>
+                <li class="nav-item"><a href="index.html#cargo-matching" class="nav-link">Yük Eşleştirme</a></li>
+                <li class="nav-item"><a href="for-cargo-owners.html" class="nav-link">Yük Sahipleri</a></li>
+                <li class="nav-item"><a href="for-brokers.html" class="nav-link">Brokerler</a></li>
+                <li class="nav-item"><a href="market-insights.html" class="nav-link active">Piyasa Analizi</a></li>
+                <li class="nav-item"><a href="technology.html" class="nav-link">Teknoloji</a></li>
+                <li class="nav-item"><a href="index.html#contact" class="nav-link">İletişim</a></li>
+            </ul>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(135deg, #004E89 0%, #0066AA 100%); padding: 120px 0 80px; margin-top: 70px;">
+        <div class="container">
+            <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+                <div style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 25px; background: rgba(255, 183, 3, 0.2); border: 2px solid rgba(255, 183, 3, 0.4); border-radius: 50px; margin-bottom: 20px;">
+                    <i class="fas fa-chart-bar" style="color: #FFB703;"></i>
+                    <span style="color: #FFB703; font-weight: 700;">MARKET INSIGHTS</span>
+                </div>
+                <h1 style="color: #fff; font-size: 3.5rem; font-weight: 800; margin-bottom: 25px; line-height: 1.2;">
+                    Piyasa Analizi &<br>
+                    <span style="color: #FFB703;">Contix View</span>
+                </h1>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.4rem; margin-bottom: 30px; line-height: 1.6;">
+                    Black Sea & Mediterranean rotaları için haftalık piyasa analizi, rota bazlı trendler ve data-driven yorumlar
+                </p>
+                <div style="color: rgba(255,255,255,0.8); font-size: 1rem;">
+                    <i class="fas fa-sync-alt" style="margin-right: 8px;"></i>
+                    Son Güncelleme: <span id="last-update-date">Bugün</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weekly Market Overview -->
+    <section style="padding: 80px 0; background: #F5F9FF;">
+        <div class="container">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <div class="section-header" style="text-align: center; margin-bottom: 60px;">
+                    <h2 style="color: #004E89; font-size: 2.8rem; margin-bottom: 20px;">Haftalık Piyasa Özeti</h2>
+                    <p style="color: #666; font-size: 1.2rem; max-width: 700px; margin: 0 auto;">
+                        Bu hafta Black Sea & Mediterranean rotalarında neler oldu?
+                    </p>
+                </div>
+
+                <!-- Market Summary Cards -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 60px;">
+                    <!-- Overall Sentiment -->
+                    <div class="glass-card" style="background: #fff; border: 2px solid rgba(0, 78, 137, 0.1); border-radius: 20px; padding: 40px; text-align: center;">
+                        <div style="font-size: 3rem; color: #FFB703; margin-bottom: 20px;">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 style="color: #004E89; font-size: 1.5rem; margin-bottom: 15px; font-weight: 700;">Genel Piyasa Durumu</h3>
+                        <div style="font-size: 2.5rem; font-weight: 700; color: #FFB703; margin-bottom: 10px;">
+                            <i class="fas fa-arrow-trend-up"></i> Bullish
+                        </div>
+                        <p style="color: #666; line-height: 1.8;">
+                            Black Sea rotalarında güçlü yükseliş trendi, Med-NWE koridorunda stabil büyüme
+                        </p>
+                    </div>
+
+                    <!-- Weekly Change -->
+                    <div class="glass-card" style="background: #fff; border: 2px solid rgba(0, 255, 136, 0.3); border-radius: 20px; padding: 40px; text-align: center;">
+                        <div style="font-size: 3rem; color: #00ff88; margin-bottom: 20px;">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <h3 style="color: #004E89; font-size: 1.5rem; margin-bottom: 15px; font-weight: 700;">Haftalık Değişim</h3>
+                        <div style="font-size: 2.5rem; font-weight: 700; color: #00ff88; margin-bottom: 10px;">
+                            +5.2%
+                        </div>
+                        <p style="color: #666; line-height: 1.8;">
+                            Ortalama navlun fiyatlarında haftalık artış, özellikle 30k DWT segmentinde
+                        </p>
+                    </div>
+
+                    <!-- Monthly Trend -->
+                    <div class="glass-card" style="background: #fff; border: 2px solid rgba(0, 78, 137, 0.1); border-radius: 20px; padding: 40px; text-align: center;">
+                        <div style="font-size: 3rem; color: #004E89; margin-bottom: 20px;">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3 style="color: #004E89; font-size: 1.5rem; margin-bottom: 15px; font-weight: 700;">Aylık Trend</h3>
+                        <div style="font-size: 2.5rem; font-weight: 700; color: #00ff88; margin-bottom: 10px;">
+                            +12.8%
+                        </div>
+                        <p style="color: #666; line-height: 1.8;">
+                            Med-NWE koridorunda aylık bazda güçlü büyüme momentumu
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Route-Based Analysis -->
+    <section style="padding: 80px 0; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+        <div class="container">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <div class="section-header" style="text-align: center; margin-bottom: 60px;">
+                    <h2 style="color: #fff; font-size: 2.8rem; margin-bottom: 20px;">Rota Bazlı Trend Analizi</h2>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 1.2rem; max-width: 700px; margin: 0 auto;">
+                        Black Sea & Mediterranean rotalarında detaylı analiz
+                    </p>
+                </div>
+
+                <div style="display: grid; gap: 30px;">
+                    <!-- Black Sea - Med Route Analysis -->
+                    <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 40px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+                            <div>
+                                <h3 style="color: #fff; font-size: 2rem; margin-bottom: 10px; font-weight: 700;">
+                                    <i class="fas fa-ship" style="color: #FFB703; margin-right: 15px;"></i>
+                                    Black Sea → Mediterranean
+                                </h3>
+                                <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem;">
+                                    Constanta, Novorossiysk, Odessa → Mersin, İskenderun, Piraeus
+                                </p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 5px;">Current Rate</div>
+                                <div style="font-size: 2rem; font-weight: 700; color: #FFB703;">$42-48</div>
+                                <div style="color: #00ff88; font-size: 1.1rem; margin-top: 5px;">
+                                    <i class="fas fa-arrow-up"></i> +3.2% (WoW)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                            <div style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 8px;">30k DWT</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #fff;">$44-50</div>
+                                <div style="color: #00ff88; font-size: 0.9rem; margin-top: 5px;">
+                                    <i class="fas fa-arrow-up"></i> +4.1%
+                                </div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 8px;">50k DWT</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #fff;">$40-46</div>
+                                <div style="color: #00ff88; font-size: 0.9rem; margin-top: 5px;">
+                                    <i class="fas fa-arrow-up"></i> +2.8%
+                                </div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 8px;">Market Activity</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #FFB703;">High</div>
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 5px;">18 active fixtures</div>
+                            </div>
+                        </div>
+
+                        <!-- Contix View -->
+                        <div style="background: rgba(255, 183, 3, 0.15); border-left: 4px solid #FFB703; border-radius: 10px; padding: 25px; margin-top: 20px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                <i class="fas fa-lightbulb" style="color: #FFB703; font-size: 1.5rem;"></i>
+                                <h4 style="color: #fff; font-size: 1.3rem; font-weight: 700;">Contix View</h4>
+                            </div>
+                            <p style="color: rgba(255,255,255,0.9); line-height: 1.8; font-size: 1.05rem;">
+                                Black Sea-Mediterranean rotasında bu hafta güçlü bir yükseliş trendi gözlemledik. Özellikle grain kargoları için talep artışı ve gemi arzındaki kısıtlılık fiyatları yukarı itti. 30k DWT segmentinde +4.1%'lik artış, küçük-orta tonajlı gemilere olan yüksek talebi gösteriyor. Önümüzdeki hafta da benzer bir trend bekleniyor, ancak hava koşullarındaki değişiklikler rotayı etkileyebilir.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Med - NWE Route Analysis -->
+                    <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 40px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+                            <div>
+                                <h3 style="color: #fff; font-size: 2rem; margin-bottom: 10px; font-weight: 700;">
+                                    <i class="fas fa-ship" style="color: #00ff88; margin-right: 15px;"></i>
+                                    Mediterranean → NWE
+                                </h3>
+                                <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem;">
+                                    Piraeus, İzmir, Mersin → Rotterdam, Antwerp, Hamburg
+                                </p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 5px;">Current Rate</div>
+                                <div style="font-size: 2rem; font-weight: 700; color: #00ff88;">$38-44</div>
+                                <div style="color: #00ff88; font-size: 1.1rem; margin-top: 5px;">
+                                    <i class="fas fa-arrow-up"></i> +2.1% (WoW)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                            <div style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 8px;">30k DWT</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #fff;">$40-46</div>
+                                <div style="color: #00ff88; font-size: 0.9rem; margin-top: 5px;">
+                                    <i class="fas fa-arrow-up"></i> +2.5%
+                                </div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 8px;">50k DWT</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #fff;">$36-42</div>
+                                <div style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 5px;">
+                                    <i class="fas fa-minus"></i> Stable
+                                </div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 8px;">Market Activity</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #00ff88;">Moderate</div>
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 5px;">12 active fixtures</div>
+                            </div>
+                        </div>
+
+                        <!-- Contix View -->
+                        <div style="background: rgba(0, 255, 136, 0.15); border-left: 4px solid #00ff88; border-radius: 10px; padding: 25px; margin-top: 20px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                <i class="fas fa-lightbulb" style="color: #00ff88; font-size: 1.5rem;"></i>
+                                <h4 style="color: #fff; font-size: 1.3rem; font-weight: 700;">Contix View</h4>
+                            </div>
+                            <p style="color: rgba(255,255,255,0.9); line-height: 1.8; font-size: 1.05rem;">
+                                Med-NWE koridorunda stabil bir büyüme trendi sürüyor. Container trafiğindeki artış ve NWE limanlarındaki yüksek kapasite kullanımı fiyatları destekliyor. 50k DWT segmentinde fiyatlar stabil kalırken, 30k DWT'de hafif bir artış görüldü. Önümüzdeki dönemde özellikle container ve general cargo kargoları için güçlü talep bekleniyor.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Black Sea - NWE Route Analysis -->
+                    <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 40px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+                            <div>
+                                <h3 style="color: #fff; font-size: 2rem; margin-bottom: 10px; font-weight: 700;">
+                                    <i class="fas fa-ship" style="color: #fff; margin-right: 15px;"></i>
+                                    Black Sea → NWE
+                                </h3>
+                                <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem;">
+                                    Constanta, Novorossiysk → Rotterdam, Antwerp
+                                </p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 5px;">Current Rate</div>
+                                <div style="font-size: 2rem; font-weight: 700; color: #fff;">$45-52</div>
+                                <div style="color: rgba(255,255,255,0.6); font-size: 1.1rem; margin-top: 5px;">
+                                    <i class="fas fa-minus"></i> Stable
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                            <div style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 8px;">30k DWT</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #fff;">$47-54</div>
+                                <div style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 5px;">
+                                    <i class="fas fa-minus"></i> Stable
+                                </div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 8px;">50k DWT</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #fff;">$43-50</div>
+                                <div style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 5px;">
+                                    <i class="fas fa-minus"></i> Stable
+                                </div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px;">
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 8px;">Market Activity</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.8);">Moderate</div>
+                                <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 5px;">9 active fixtures</div>
+                            </div>
+                        </div>
+
+                        <!-- Contix View -->
+                        <div style="background: rgba(255, 255, 255, 0.1); border-left: 4px solid rgba(255,255,255,0.5); border-radius: 10px; padding: 25px; margin-top: 20px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                <i class="fas fa-lightbulb" style="color: #fff; font-size: 1.5rem;"></i>
+                                <h4 style="color: #fff; font-size: 1.3rem; font-weight: 700;">Contix View</h4>
+                            </div>
+                            <p style="color: rgba(255,255,255,0.9); line-height: 1.8; font-size: 1.05rem;">
+                                Black Sea-NWE rotasında bu hafta fiyatlar stabil kaldı. Uzun mesafe rotası olması nedeniyle daha yüksek navlun fiyatları gözlemlenirken, arz-talep dengesi korundu. Özellikle grain ve bulk cargo için bu rota tercih ediliyor. Önümüzdeki hafta hava koşulları ve liman kapasitelerine bağlı olarak hafif değişiklikler beklenebilir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Forecast -->
+    <section style="padding: 80px 0; background: #fff;">
+        <div class="container">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div class="section-header" style="text-align: center; margin-bottom: 60px;">
+                    <h2 style="color: #004E89; font-size: 2.8rem; margin-bottom: 20px;">Önümüzdeki Hafta Beklentileri</h2>
+                    <p style="color: #666; font-size: 1.2rem; max-width: 700px; margin: 0 auto;">
+                        Contix AI tahminleri ve piyasa analizi
+                    </p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div class="glass-card" style="background: linear-gradient(135deg, rgba(255, 183, 3, 0.1), rgba(255, 213, 79, 0.1)); border: 2px solid rgba(255, 183, 3, 0.3); border-radius: 20px; padding: 40px;">
+                        <div style="font-size: 2.5rem; color: #FFB703; margin-bottom: 20px;">
+                            <i class="fas fa-arrow-trend-up"></i>
+                        </div>
+                        <h3 style="color: #004E89; font-size: 1.5rem; margin-bottom: 15px; font-weight: 700;">Fiyat Tahmini</h3>
+                        <p style="color: #666; line-height: 1.8; margin-bottom: 20px;">
+                            Black Sea-Med rotasında önümüzdeki hafta %2-3 arasında fiyat artışı bekleniyor. Talep artışı ve gemi arzındaki kısıtlılık fiyatları destekleyecek.
+                        </p>
+                        <div style="background: rgba(255, 183, 3, 0.2); border-radius: 10px; padding: 15px; color: #004E89; font-weight: 600;">
+                            <i class="fas fa-info-circle"></i> AI Confidence: 78%
+                        </div>
+                    </div>
+
+                    <div class="glass-card" style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 212, 255, 0.1)); border: 2px solid rgba(0, 255, 136, 0.3); border-radius: 20px; padding: 40px;">
+                        <div style="font-size: 2.5rem; color: #00ff88; margin-bottom: 20px;">
+                            <i class="fas fa-ship"></i>
+                        </div>
+                        <h3 style="color: #004E89; font-size: 1.5rem; margin-bottom: 15px; font-weight: 700;">Talep Beklentisi</h3>
+                        <p style="color: #666; line-height: 1.8; margin-bottom: 20px;">
+                            Grain ve container kargoları için güçlü talep devam edecek. Özellikle 30k DWT segmentinde yüksek aktivite bekleniyor.
+                        </p>
+                        <div style="background: rgba(0, 255, 136, 0.2); border-radius: 10px; padding: 15px; color: #004E89; font-weight: 600;">
+                            <i class="fas fa-chart-line"></i> Activity Index: High
+                        </div>
+                    </div>
+
+                    <div class="glass-card" style="background: linear-gradient(135deg, rgba(0, 78, 137, 0.1), rgba(0, 102, 170, 0.1)); border: 2px solid rgba(0, 78, 137, 0.3); border-radius: 20px; padding: 40px;">
+                        <div style="font-size: 2.5rem; color: #004E89; margin-bottom: 20px;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 style="color: #004E89; font-size: 1.5rem; margin-bottom: 15px; font-weight: 700;">Risk Faktörleri</h3>
+                        <p style="color: #666; line-height: 1.8; margin-bottom: 20px;">
+                            Hava koşulları ve liman kapasitelerindeki değişiklikler fiyatları etkileyebilir. Karadeniz'deki hava durumu takibi önemli.
+                        </p>
+                        <div style="background: rgba(0, 78, 137, 0.2); border-radius: 10px; padding: 15px; color: #004E89; font-weight: 600;">
+                            <i class="fas fa-shield-alt"></i> Risk Level: Medium
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: 80px 0; background: linear-gradient(135deg, #004E89 0%, #0066AA 100%);">
+        <div class="container">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h2 style="color: #fff; font-size: 2.8rem; margin-bottom: 25px;">Canlı Piyasa Verilerine Erişin</h2>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.3rem; margin-bottom: 40px; line-height: 1.6;">
+                    Contix platformuna katılarak gerçek zamanlı piyasa verileri, AI destekli tahminler ve detaylı analizlere erişin
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="index.html#cargo-matching" class="btn" style="background: #FFB703; color: #004E89; padding: 18px 50px; font-size: 1.2rem; font-weight: 700;">
+                        <i class="fas fa-rocket"></i> Platforma Katıl
+                    </a>
+                    <a href="index.html#contact" class="btn" style="background: rgba(255,255,255,0.1); color: #fff; border: 2px solid rgba(255,255,255,0.3); padding: 18px 50px; font-size: 1.2rem; font-weight: 700;">
+                        <i class="fas fa-envelope"></i> Demo Talep Et
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-ship"></i>
+                        <span>Contix</span>
+                    </div>
+                    <p>AI ile güçlendirilmiş dijital brokerlik platformu</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="for-cargo-owners.html">Yük Sahipleri</a></li>
+                        <li><a href="for-brokers.html">Brokerler</a></li>
+                        <li><a href="market-insights.html">Piyasa Analizi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <p>info@contix.com</p>
+                    <p>+90 (212) 555 0123</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Contix. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script>
+        // Update last update date
+        document.getElementById('last-update-date').textContent = new Date().toLocaleDateString('tr-TR', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    </script>
+</body>
+</html>
+
+
+
+
